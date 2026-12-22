@@ -1,0 +1,46 @@
+name: paperless
+image: mcp/paperless
+type: server
+meta:
+  category: productivity
+  tags:
+    - paperless
+    - paperless-ngx
+    - documents
+    - document-management
+    - ocr
+    - self-hosted
+about:
+  title: Paperless-ngx
+  description: Find, read, file, upload and organise documents in paperless-ngx 3.x by name instead of id, with confirmation before anything final.
+  icon: https://raw.githubusercontent.com/gardenbaum/mcp-server-paperless/main/assets/icon-400.png
+source:
+  project: https://github.com/gardenbaum/mcp-server-paperless
+  commit: 3acfed81db9242fb213ea9b5dcb515a217c2509f
+  buildTarget: stdio
+config:
+  description: Connect to your paperless-ngx 3.6.2 or later instance with an API token
+  secrets:
+    - name: paperless.token
+      env: PAPERLESS_TOKEN
+      example: <PAPERLESS_TOKEN>
+      description: Paperless API token; the server acts as this user
+      required: true
+  env:
+    - name: PAPERLESS_URL
+      example: https://paperless.example.org
+      value: "{{paperless.url}}"
+    - name: PAPERLESS_MCP_TOOLSETS
+      example: core,ai
+      value: "{{paperless.toolsets}}"
+  parameters:
+    type: object
+    properties:
+      url:
+        type: string
+        description: Base URL of the paperless-ngx instance
+      toolsets:
+        type: string
+        description: Toolsets to offer, comma-separated, or all (default core,ai)
+    required:
+      - url
